@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web3 Wallet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #f8f9fd, #edf0f7);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 40px 35px;
+            max-width: 600px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            width: 90%;
+        }
+
+        h1 {
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #1b375b;
+        }
+
+        .status {
+            background: #eef8ff;
+            border: 1px solid #b9e2ff;
+            color: #0070c0;
+            padding: 15px;
+            text-align: center;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+        }
+
+        .wallet-section {
+            margin-bottom: 35px;
+            border: 1px solid #e2e2e2;
+            border-radius: 15px;
+            padding: 25px;
+            background-color: #fafafb;
+        }
+
+        .wallet-section h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            color: #34506c;
+            font-weight: 500;
+            border-bottom: 2px solid #ececec;
+            padding-bottom: 10px;
+        }
+
+        .info-item {
+            margin-bottom: 12px;
+            font-size: 1rem;
+            color: #555;
+        }
+
+        .info-item span {
+            font-weight: 500;
+        }
+
+        .button-group,
+        .action-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        button {
+            background: #4e8ffb;
+            border: none;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            background: #3b72d4;
+        }
+
+        .mint-button {
+            background: #ffb347;
+        }
+
+        .mint-button:hover {
+            background: #e19a39;
+        }
+
+        .refresh-button {
+            background: #7f8c8d;
+        }
+
+        .refresh-button:hover {
+            background: #667273;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            flex: 1 1 200px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .small-text {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 7px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Premium Web3 Wallet</h1>
+    <p id="status" class="status">Connecting to MetaMask...</p>
+
+    <div class="wallet-section">
+        <h2>Your Wallet Info</h2>
+        <p class="info-item"><strong>Connected Account:</strong> <span id="accountAddress">Not Connected</span></p>
+        <p class="info-item"><strong>Token Balance (in contract):</strong> <span id="contractBalance">0</span> Coins</p>
+        <div class="button-group">
+            <button onclick="connectWallet()">Connect Wallet</button>
+            <button class="refresh-button" onclick="updateBalances()">Refresh Balance</button>
+        </div>
+    </div>
+
+    <div class="wallet-section">
+        <h2>Mint Coins (for testing)</h2>
+        <div class="action-group">
+            <input type="number" id="mintAmount" placeholder="Amount e.g. 1000" min="1" />
+            <button class="mint-button" onclick="mintTokens()">Mint Coins</button>
+        </div>
+        <p class="small-text">(For demo purposes only. Real tokens would be earned or purchased)</p>
+    </div>
+
+    <div class="wallet-section">
+        <h2>Transfer Coins</h2>
+        <div class="action-group">
+            <input type="text" id="transferToAddress" placeholder="Recipient address (0x...)" />
+            <input type="number" id="transferAmount" placeholder="Amount e.g. 50" min="1" />
+            <button onclick="transferCoins()">Transfer Coins</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/web3@1.7.0/dist/web3.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
